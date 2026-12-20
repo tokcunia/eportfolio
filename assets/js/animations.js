@@ -12,8 +12,40 @@
     if (preloader) preloader.classList.add('is-hidden');
   }
 
-  if (!anime || reducedMotion) {
+  if (reducedMotion || document.hidden) {
     showImmediately();
+    return;
+  }
+
+  if (!anime) {
+    body.classList.remove('js-ready');
+    body.classList.add('css-motion-ready');
+    if (preloader) preloader.classList.add('is-hidden');
+
+    window.requestAnimationFrame(function () {
+      document.querySelectorAll('.hero-copy > *, .hero-visual').forEach(function (element) {
+        element.classList.add('is-visible');
+      });
+    });
+
+    const revealTargets = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(function (entries, currentObserver) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-revealed');
+          currentObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -35px 0px' });
+      revealTargets.forEach(function (element) { observer.observe(element); });
+    } else {
+      revealTargets.forEach(function (element) { element.classList.add('is-revealed'); });
+    }
+    window.setTimeout(function () {
+      revealTargets.forEach(function (element) {
+        element.classList.add('is-revealed');
+      });
+    }, 3000);
     return;
   }
 
@@ -53,7 +85,7 @@
 
   anime.timeline({ delay: 500 })
     .add({
-      targets: '.hero-title .letter',
+      targets: '.hero-title, .hero-title .letter',
       opacity: [0, 1],
       translateY: [22, 0],
       delay: anime.stagger(24),
@@ -61,7 +93,7 @@
       easing: 'easeOutCubic'
     })
     .add({
-      targets: '.hero-role .letter',
+      targets: '.hero-role, .hero-role .letter',
       opacity: [0, 1],
       translateY: [10, 0],
       delay: anime.stagger(16),
@@ -119,6 +151,13 @@
       element.style.transform = 'none';
     });
   }
+  window.setTimeout(function () {
+    revealTargets.forEach(function (element) {
+      element.classList.add('is-revealed');
+      element.style.opacity = '1';
+      element.style.transform = 'none';
+    });
+  }, 3000);
 
   document.querySelectorAll('.magnetic').forEach(function (button) {
     button.addEventListener('pointermove', function (event) {
@@ -135,20 +174,4 @@
     });
   });
 
-  document.querySelectorAll('.project-card').forEach(function (card) {
-    card.addEventListener('mouseenter', function () {
-      anime({ targets: card, translateY: -4, duration: 220, easing: 'easeOutQuad' });
-    });
-    card.addEventListener('mouseleave', function () {
-      anime({ targets: card, translateY: 0, duration: 360, easing: 'easeOutElastic(1, .65)' });
-    });
-  });
-
-  anime({
-    targets: '.tech-badge',
-    keyframes: [{ translateY: -2, duration: 700 }, { translateY: 0, duration: 700 }],
-    delay: anime.stagger(90),
-    loop: true,
-    easing: 'easeInOutSine'
-  });
 }());

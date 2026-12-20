@@ -25,7 +25,10 @@
     function showFallback() {
       image.style.display = 'none';
       const fallback = document.getElementById(image.dataset.fallback);
-      if (fallback) fallback.classList.add('is-visible');
+      if (fallback) {
+        fallback.classList.add('is-visible');
+        fallback.setAttribute('aria-hidden', 'false');
+      }
     }
     image.addEventListener('error', showFallback);
     if (image.complete && image.naturalWidth === 0) showFallback();
@@ -42,7 +45,8 @@
         item.setAttribute('aria-pressed', String(active));
       });
       projectCards.forEach(function (card) {
-        card.classList.toggle('is-filtered', category !== 'all' && card.dataset.category !== category);
+        const categories = (card.dataset.category || '').split(/\s+/);
+        card.classList.toggle('is-filtered', category !== 'all' && !categories.includes(category));
       });
     });
   });
@@ -59,26 +63,46 @@
     lightbox.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('no-scroll');
     if (lightboxImage) {
+      lightboxImage.onload = null;
+      lightboxImage.onerror = null;
       lightboxImage.removeAttribute('src');
+      lightboxImage.setAttribute('alt', '');
       lightboxImage.classList.remove('is-visible');
     }
     if (lightboxEmpty) lightboxEmpty.classList.remove('is-visible');
+    const lightboxContent = lightbox ? lightbox.querySelector('.lightbox-content') : null;
+    if (lightboxContent) lightboxContent.classList.remove('is-certificate');
     if (lastFocusedElement) lastFocusedElement.focus();
   }
 
   document.querySelectorAll('.lightbox-trigger').forEach(function (trigger) {
     trigger.addEventListener('click', function () {
       if (!lightbox || !lightboxImage || !lightboxCaption || !lightboxEmpty) return;
+      const lightboxContent = lightbox.querySelector('.lightbox-content');
+      const lightboxClose = lightbox.querySelector('.lightbox-close');
+      if (!lightboxContent || !lightboxClose) return;
       lastFocusedElement = trigger;
       lightboxCaption.textContent = trigger.dataset.caption || '';
+      lightboxImage.setAttribute('alt', trigger.dataset.caption || 'Image preview');
       lightboxImage.classList.remove('is-visible');
       lightboxEmpty.classList.remove('is-visible');
+      lightboxContent.classList.toggle('is-certificate', trigger.classList.contains('certificate-preview'));
       lightbox.classList.add('is-open');
       lightbox.setAttribute('aria-hidden', 'false');
       document.body.classList.add('no-scroll');
-      lightbox.querySelector('.lightbox-close').focus();
+      lightboxClose.focus();
+      lightboxImage.onload = null;
+      lightboxImage.onerror = null;
+      if (!trigger.dataset.image) {
+        lightboxEmpty.classList.add('is-visible');
+        return;
+      }
       lightboxImage.onload = function () { lightboxImage.classList.add('is-visible'); };
-      lightboxImage.onerror = function () { lightboxEmpty.classList.add('is-visible'); };
+      lightboxImage.onerror = function () {
+        lightboxImage.classList.remove('is-visible');
+        lightboxImage.removeAttribute('src');
+        lightboxEmpty.classList.add('is-visible');
+      };
       lightboxImage.src = trigger.dataset.image;
       if (lightboxImage.complete && lightboxImage.naturalWidth > 0) lightboxImage.classList.add('is-visible');
     });
@@ -89,10 +113,27 @@
       button.addEventListener('click', closeLightbox);
     });
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') closeLightbox();
-      if (event.key === 'Tab' && lightbox.classList.contains('is-open') && event.shiftKey && document.activeElement === lightbox.querySelector('.lightbox-close')) {
+      if (!lightbox.classList.contains('is-open')) return;
+      if (event.key === 'Escape') {
         event.preventDefault();
-        lightbox.querySelector('.lightbox-close').focus();
+        closeLightbox();
+        return;
+      }
+      if (event.key === 'Tab') {
+        const focusable = Array.from(lightbox.querySelectorAll('button:not([disabled]):not(.lightbox-backdrop), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first) {
+          event.preventDefault();
+          return;
+        }
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     });
   }
