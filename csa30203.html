@@ -30,6 +30,8 @@
     .evidence-links{display:flex;flex-wrap:wrap;gap:10px}
     .evidence-links a{border:1px solid #1F2937;border-radius:8px;padding:10px 12px;color:#CBD5DF}
     .evidence-links a:hover,.evidence-links a:focus-visible{border-color:#10B981;color:#67E8B1}
+    .listing-links a{color:#67E8B1;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+    .listing-links a:hover,.listing-links a:focus-visible{color:#A7F3D0;text-decoration-thickness:2px;outline:2px solid rgba(16,185,129,.45);outline-offset:3px}
     @media(max-width:650px){
       .academic-page{padding:28px 16px 56px}
       .academic-header,.academic-section{padding:20px}
@@ -63,12 +65,13 @@
 
     <section class="academic-section" id="career-exploration">
       <h2>(b) Career Exploration</h2>
+      <p>Malaysia job-search snapshots referenced in section (h) show entry routes such as SOC internships, Train &amp; Place programmes, and contract SOC L1 roles. Treat these as realistic first steps: some SOC L2 advertisements ask for 1–5 years of experience, so L2 is a progression goal rather than my immediate target. Across the searches, recurring skill areas include SIEM and EDR, log onboarding and parsing, alert triage and incident response, and network controls such as firewalls and IDS/IPS. These are market-search signals, not requirements in every vacancy.</p>
       <div class="table-wrap" tabindex="0" aria-label="Career exploration table">
         <table>
           <thead><tr><th>Job Title</th><th>Main Responsibilities</th><th>Technical Skills</th><th>Personal / Professional Skills</th><th>Relevant Certifications</th><th>Possible Industries</th><th>Career Progression</th></tr></thead>
           <tbody>
-            <tr><td>Network Security Engineer</td><td>Design, configure, and maintain network controls; harden firewall, VPN, routing, switching, and segmentation policies; investigate security-impacting changes.</td><td>VLANs, ACLs, firewall policy, VPN, IPSec, SSH, TLS, routing, switching, packet analysis</td><td>Clear documentation, analytical thinking, incident communication, risk prioritization</td><td>CompTIA Security+, vendor network/security certifications</td><td>Government, healthcare, financial services, managed security, telecommunications</td><td>Junior Network Security Engineer → Security Engineer → Senior Engineer / Architect</td></tr>
-            <tr><td>SOC Analyst Tier 1–3</td><td>Monitor alerts, triage security events, enrich telemetry, escalate incidents, tune detections, and support investigations.</td><td>SIEM, EDR, log analysis, PCAP, MITRE ATT&amp;CK, incident triage, scripting</td><td>Shift discipline, attention to detail, communication, calm decision-making</td><td>CompTIA Security+, SOC fundamentals, SIEM/EDR vendor certifications</td><td>Security operations centres, enterprises, critical infrastructure, MSSPs</td><td>SOC Tier 1 → Tier 2 → Tier 3 / Incident Responder / SOC Lead</td></tr>
+            <tr><td>Network Security Engineer</td><td>Design and maintain network controls; harden firewall, VPN, routing, switching, segmentation, and IDS/IPS policies; investigate security-impacting changes.</td><td>VLANs, ACLs, firewall policy, IDS/IPS concepts, VPN, packet analysis, log review, ISO/IEC 27001:2022 awareness</td><td>Clear documentation, analytical thinking, incident communication, risk prioritization</td><td>CompTIA Security+ foundation; vendor network/security certifications where relevant to the vacancy</td><td>Government, healthcare, financial services, managed security, telecommunications</td><td>Junior Network Security Engineer → Security Engineer → Senior Engineer / Architect</td></tr>
+            <tr><td>SOC Analyst</td><td>Monitor SIEM alerts, perform initial triage, review EDR events, onboard and parse log sources, document findings, and escalate incidents.</td><td>SIEM concepts; KQL/Sentinel or Splunk concepts; EDR; log onboarding/parsing; alert triage; incident-response basics</td><td>Shift discipline, attention to detail, concise incident notes, communication, calm decision-making</td><td>CompTIA Security+ foundation; SIEM/EDR vendor certification if requested by the employer</td><td>Security operations centres, enterprises, critical infrastructure, MSSPs</td><td>SOC Intern / Train &amp; Place / contract SOC L1 → SOC L1 → SOC L2 → DFIR / SOC Lead</td></tr>
             <tr><td>Cloud / Application Security Engineer</td><td>Secure cloud workloads and application delivery; review IAM policies, cloud controls, secrets, containers, APIs, and CI/CD security.</td><td>Cloud IAM, CSPM, container security, secure SDLC, API security, infrastructure as code, logging</td><td>Collaboration with developers, policy interpretation, threat modelling</td><td>Cloud security associate/professional certification; application security certification</td><td>Cloud services, SaaS, fintech, software development, public sector</td><td>Cloud Security Engineer → Application Security Engineer → Principal Security Engineer</td></tr>
           </tbody>
         </table>
@@ -93,6 +96,7 @@
       <p>Zero Trust shifts daily work from trust-by-network-location to identity-, device-, and context-based authorization. The role will increasingly involve validating identities, conditional access, least privilege, network micro-segmentation, endpoint posture, and device telemetry. Required skills include IAM policy design, identity federation, MFA, privileged access control, and policy-as-code.</p>
       <h3>2. AI-Assisted Threat Detection &amp; Security Automation</h3>
       <p>AI-assisted detection will improve alert enrichment and anomaly prioritization, but analysts and engineers will remain responsible for validating outputs and controlling automation. Required skills include SIEM query development, detection engineering, Python scripting, API integration, log normalization, model limitations, and safe response automation.</p>
+      <p>The Malaysia job-search snapshots in section (h) reinforce the practical impact of these developments: analysts need to bring logs into a SIEM, parse and normalize them, query with concepts such as KQL/Sentinel or Splunk, correlate alerts with EDR, and perform disciplined IR triage. Network-facing roles also value firewall and IDS/IPS understanding, while ISO/IEC 27001:2022 awareness helps connect technical controls to governance. I should build and document these fundamentals before claiming professional-level proficiency.</p>
     </section>
 
     <section class="academic-section" id="skills-gaps">
@@ -101,12 +105,12 @@
         <table>
           <thead><tr><th>Career Requirement</th><th>My Current Capability</th><th>Evidence</th><th>Gap</th><th>Improvement Needed</th></tr></thead>
           <tbody>
-            <tr><td>Networking Basics</td><td>Understands study-level network concepts and field troubleshooting.</td><td>UniSZA degree, IT diploma, field deployment experience</td><td>Needs deeper enterprise configuration and verification practice.</td><td>Build VLAN, routing, ACL, and packet-capture labs; document expected and observed traffic.</td></tr>
-            <tr><td>Endpoint &amp; IT Operations</td><td>Comfortable with antivirus rollout, device setup, troubleshooting, and on-site support.</td><td>Hospital Kajang and e-Content / KDN experience</td><td>Need stronger hardening baselines and centralized evidence collection.</td><td>Practice EDR, secure baselines, audit logs, patching, and deployment verification.</td></tr>
+            <tr><td>Networking, Firewall &amp; IDS/IPS</td><td>Understands study-level network concepts and field troubleshooting.</td><td>UniSZA degree, IT diploma, field deployment experience</td><td>Needs deeper enterprise firewall rules, IDS/IPS concepts, and safe verification practice.</td><td>Build a controlled VLAN, routing, ACL, firewall, and IDS/IPS lab; document expected versus observed traffic.</td></tr>
+            <tr><td>Endpoint &amp; IT Operations</td><td>Comfortable with antivirus rollout, device setup, troubleshooting, and on-site support.</td><td>Hospital Kajang and e-Content / KDN experience</td><td>Need stronger EDR workflows, hardening baselines, and centralized evidence collection.</td><td>Practice EDR alert review, secure baselines, audit logs, patching, and deployment verification in a lab.</td></tr>
             <tr><td>Programming &amp; Scripting</td><td>Exposure to Java, PHP, HTML, CSS, JavaScript, Python, and Flutter.</td><td>Degree and diploma project portfolio</td><td>Needs repeatable security automation and data parsing.</td><td>Complete Python/PowerShell labs for log parsing, API calls, and configuration checks.</td></tr>
-            <tr><td>Incident Response</td><td>Field incident support and practical escalation experience.</td><td>e-Content / KDN Resident Engineer role</td><td>Needs formal enterprise incident lifecycle and SIEM practice.</td><td>Create tabletop exercises, triage notes, timeline write-ups, and evidence-preservation procedures.</td></tr>
+            <tr><td>SIEM, Logs &amp; Incident Response</td><td>Field incident support and practical escalation experience.</td><td>e-Content / KDN Resident Engineer role</td><td>Needs hands-on SIEM, log onboarding/parsing, KQL/Sentinel or Splunk queries, EDR correlation, and formal IR triage.</td><td>Onboard sample logs in a lab, parse fields, write basic queries, triage test alerts, and produce a documented incident timeline.</td></tr>
             <tr><td>Cloud &amp; IAM Security</td><td>Basic awareness of identity and cloud concepts.</td><td>Academic and personal study</td><td>Needs hands-on IAM, cloud logging, least privilege, and secrets management.</td><td>Complete controlled cloud/IAM labs and publish architecture and findings.</td></tr>
-            <tr><td>Firewall &amp; IDS/IPS Lab</td><td>Understand high-level firewall and network security concepts.</td><td>Computer network security studies</td><td>Critical gap: enterprise firewall rules, IDS/IPS tuning, and safe validation.</td><td>Build a virtual lab; simulate traffic; tune rules; produce PCAP and policy-change write-ups.</td></tr>
+            <tr><td>ISO/IEC 27001:2022 Awareness</td><td>General awareness that technical security supports organizational risk management.</td><td>Computer Network Security studies; no formal standard mapping evidenced yet.</td><td>Needs practical understanding of how documented controls, access management, logging, and incident handling support an ISMS.</td><td>Review verified official material and map selected lab controls to relevant ISO/IEC 27001:2022 concepts without claiming certification.</td></tr>
           </tbody>
         </table>
       </div>
@@ -118,12 +122,13 @@
         <table>
           <thead><tr><th>Goal</th><th>Action</th><th>Expected Evidence</th><th>Timeline</th></tr></thead>
           <tbody>
+            <tr><td>Target realistic entry-level SOC opportunities</td><td>Prioritize SOC internships, Train &amp; Place programmes, and contract SOC L1 roles. Track requirements and tailor applications; defer L2 applications until I can meet the experience requirements commonly stated in those ads.</td><td>Dated vacancy comparison and application tracker; interview notes and outcomes where available.</td><td>Months 1–3</td></tr>
             <tr><td>Earn Security+ foundation</td><td>Complete a structured CompTIA Security+ preparation schedule, use practice questions, and review weak domains.</td><td>Study plan, completed practice-test scores, revision notes</td><td>Months 1–4</td></tr>
-            <tr><td>Build an enterprise security lab</td><td>Create VLAN, firewall/ACL, VPN, SSH, and IDS/IPS topology using virtualized systems.</td><td>Lab diagrams, configuration exports, screenshots, test results</td><td>Months 2–6</td></tr>
-            <tr><td>Produce packet and incident write-ups</td><td>Generate controlled traffic, capture PCAP evidence, document indicators, and explain investigations.</td><td>PCAP files, Wireshark findings, timeline reports, remediation notes</td><td>Months 3–7</td></tr>
-            <tr><td>Publish public case studies</td><td>Add curated lab and project case studies to <a href="https://github.com/tokcunia" target="_blank" rel="noopener noreferrer">github.com/tokcunia</a>.</td><td>GitHub repositories, README reports, diagrams, and reproducible steps</td><td>Months 4–9</td></tr>
+            <tr><td>Build SIEM and log-triage fundamentals</td><td>In a safe lab, onboard sample logs, parse and normalize fields, practise KQL/Sentinel or Splunk concepts, review sample EDR alerts, and document triage decisions.</td><td>Sanitized sample data, queries, log-source notes, triage checklist, and incident timeline.</td><td>Months 2–5</td></tr>
+            <tr><td>Build network-control and packet-analysis evidence</td><td>Create a virtual VLAN, firewall/ACL, VPN, SSH, and IDS/IPS topology; test only controlled traffic and record allowed/denied outcomes.</td><td>Lab diagram, sanitized configurations, PCAP, test results, and change notes.</td><td>Months 3–7</td></tr>
+            <tr><td>Develop ISO/IEC 27001:2022 awareness</td><td>Review verified official framework material and relate selected access, logging, and incident-handling controls to my lab documentation.</td><td>Short control-to-lab mapping with source citations; no claim of certification.</td><td>Months 3–6</td></tr>
+            <tr><td>Publish public case studies</td><td>Add curated lab and project case studies to portfolio repository.</td><td>Repository reports, README notes, diagrams, and reproducible steps</td><td>Months 4–9</td></tr>
             <tr><td>Strengthen professional leadership</td><td>Convert PMFIK Alumni Talk experience into a documented communication, planning, and leadership portfolio item.</td><td>Event plan, role responsibilities, feedback, and outcome summary</td><td>Months 6–12</td></tr>
-            <tr><td>Build SOC automation foundation</td><td>Practice Python for log parsing, API collection, alert enrichment, and repeatable evidence export.</td><td>Scripts, unit-style tests, sample data, and case-study README</td><td>Months 6–12</td></tr>
           </tbody>
         </table>
       </div>
@@ -133,19 +138,32 @@
       <h2>(g) Personal Reflection</h2>
       <p>I am moving my understanding from “antivirus and cables” to layered defense: identity, endpoint, network, application, and monitoring controls must work together. My strongest field asset is being comfortable on-site, communicating with users, troubleshooting under pressure, and following through on installation or incident work.</p>
       <p>My most critical gap is enterprise firewall and IDS tuning combined with automation. I can recognize the importance of controls, but I need repeated practice with rule design, packet evidence, false positives, and scripted verification.</p>
-      <p><strong>First committed action this week:</strong> create a small virtual network topology, capture baseline traffic, and document the first firewall/ACL deny-and-allow test in a GitHub repository.</p>
+      <p><strong>First committed action this week:</strong> create a small virtual network topology, capture baseline traffic, and document the first firewall/ACL deny-and-allow test in a project repository.</p>
     </section>
 
     <section class="academic-section" id="supporting-evidence">
       <h2>(h) Supporting Evidence &amp; References</h2>
       <div class="evidence-links">
-        <a href="https://github.com/tokcunia" target="_blank" rel="noopener noreferrer">GitHub: github.com/tokcunia</a>
         <a href="index.html#experience">Main E-Portfolio: Experience</a>
         <a href="index.html#projects">Main E-Portfolio: Projects</a>
         <a href="index.html#education">Main E-Portfolio: Education</a>
       </div>
-      <p class="manual-slot"><strong>Manual-entry slot — real job advertisements:</strong> Insert 3–5 verified job-ad URLs or screenshots for Network Security Engineer and SOC Analyst roles. No URLs are invented in this report.</p>
-      <p class="manual-slot"><strong>Manual-entry slot — official standards/certification links:</strong> Insert official CompTIA Security+, vendor, cloud, or standards links after verification. No URLs are invented in this report.</p>
+      <h3>Job Search Listings Referenced (Accessed: 20 Dec 2026; dynamic search pages)</h3>
+      <p>Counts and salary insights below are time-sensitive search-page snapshots, not unique openings or guaranteed offers.</p>
+      <ul class="listing-links">
+        <li><strong>SOC Analyst — 447 listings in Malaysia:</strong> <a href="https://my.jobstreet.com/soc-analyst-jobs" target="_blank" rel="noopener noreferrer">https://my.jobstreet.com/soc-analyst-jobs</a></li>
+        <li><strong>SOC Security Analyst — 481 listings:</strong> <a href="https://my.jobstreet.com/soc-security-analyst-jobs" target="_blank" rel="noopener noreferrer">https://my.jobstreet.com/soc-security-analyst-jobs</a>. Salary insights: Security Analyst RM 3,730–4,930; Network Security Engineer RM 5,000–6,800.</li>
+        <li><strong>Junior Security Analyst — 107 listings within 50 km of Petaling/Selangor:</strong> <a href="https://my.jobstreet.com/junior-security-analyst-jobs/in-Petaling-Selangor" target="_blank" rel="noopener noreferrer">https://my.jobstreet.com/junior-security-analyst-jobs/in-Petaling-Selangor</a></li>
+        <li><strong>Remote SOC Analyst — 75+ listings in the 16 Dec 2026 snapshot:</strong> <a href="https://malaysia.indeed.com/q-remote-soc-analyst-jobs.html" target="_blank" rel="noopener noreferrer">https://malaysia.indeed.com/q-remote-soc-analyst-jobs.html</a></li>
+      </ul>
+      <h3>Official Standards &amp; Certification Links</h3>
+      <ul class="listing-links">
+        <li><a href="https://www.comptia.org/en-us/certifications/security/" target="_blank" rel="noopener noreferrer">CompTIA Security+ — Official Exam Page (https://www.comptia.org/en-us/certifications/security/)</a></li>
+        <li><a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener noreferrer">NIST Cybersecurity Framework (https://www.nist.gov/cyberframework)</a></li>
+        <li><a href="https://attack.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK Official Portal (https://attack.mitre.org/)</a></li>
+        <li><a href="https://www.iso.org/standard/27001" target="_blank" rel="noopener noreferrer">ISO/IEC 27001 Official Standard Overview (https://www.iso.org/standard/27001)</a></li>
+      </ul>
+      <p>Project proof is provided via system/lab screenshots rather than GitHub repository links.</p>
     </section>
   </main>
 </body>

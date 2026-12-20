@@ -13,7 +13,6 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <a href="#main" class="skip-link">Skip to main content</a>
   <div class="preloader" id="preloader" role="status" aria-label="Loading portfolio">
     <div class="loader-mark"><span></span><span></span><span></span></div>
     <p>LOADING PORTFOLIO<span class="loader-dots">...</span></p>
@@ -113,19 +112,31 @@
       </div>
       <div class="moments-grid">
         <article class="moment-card reveal">
-          <div class="moment-media"><div class="moment-placeholder">Photo archive pending</div></div>
+          <button class="moment-media lightbox-trigger" type="button" data-image="assets/img/field-moments/DZ.png" data-caption="DZ Com Technologies (AV &amp; Field)" aria-label="Preview DZ Com Technologies field photo">
+            <img src="assets/img/field-moments/DZ.png" alt="DZ Com Technologies AV and field support" data-fallback="moment-fallback-dz-com">
+            <span class="image-fallback" id="moment-fallback-dz-com" aria-hidden="true"><i class="fa-regular fa-image" aria-hidden="true"></i><span>Add DZ.png</span></span>
+          </button>
           <div class="moment-content"><h3>DZ Com Technologies (AV &amp; Field)</h3><p>On-site AV setup and system support—practical fieldwork beyond the screen.</p></div>
         </article>
         <article class="moment-card reveal">
-          <div class="moment-media"><div class="moment-placeholder">Photo archive pending</div></div>
+          <button class="moment-media lightbox-trigger" type="button" data-image="assets/img/field-moments/Hospital.png" data-caption="Hospital Kajang (Antivirus Rollout)" aria-label="Preview Hospital Kajang antivirus rollout photo">
+            <img src="assets/img/field-moments/Hospital.png" alt="Antivirus rollout at Hospital Kajang" data-fallback="moment-fallback-hospital">
+            <span class="image-fallback" id="moment-fallback-hospital" aria-hidden="true"><i class="fa-regular fa-image" aria-hidden="true"></i><span>Add Hospital.png</span></span>
+          </button>
           <div class="moment-content"><h3>Hospital Kajang (Antivirus Rollout)</h3><p>Endpoint security deployment and verification across hospital workstations.</p></div>
         </article>
         <article class="moment-card reveal">
-          <div class="moment-media"><div class="moment-placeholder">Photo archive pending</div></div>
+          <button class="moment-media lightbox-trigger" type="button" data-image="assets/img/field-moments/Pulau.png" data-caption="Pulau Pinang (Biometric PM)" aria-label="Preview Pulau Pinang biometric maintenance photo">
+            <img src="assets/img/field-moments/Pulau.png" alt="Biometric attendance device maintenance in Pulau Pinang" data-fallback="moment-fallback-penang">
+            <span class="image-fallback" id="moment-fallback-penang" aria-hidden="true"><i class="fa-regular fa-image" aria-hidden="true"></i><span>Add Pulau.png</span></span>
+          </button>
           <div class="moment-content"><h3>Pulau Pinang (Biometric PM)</h3><p>Preventive maintenance and hardware checks for biometric attendance units.</p></div>
         </article>
         <article class="moment-card reveal">
-          <div class="moment-media"><div class="moment-placeholder">Photo archive pending</div></div>
+          <button class="moment-media lightbox-trigger" type="button" data-image="assets/img/field-moments/KDN.png" data-caption="e-Content / KDN (Resident Engineer)" aria-label="Preview e-Content KDN Resident Engineer photo">
+            <img src="assets/img/field-moments/KDN.png" alt="IT Resident Engineer work at e-Content KDN" data-fallback="moment-fallback-kdn">
+            <span class="image-fallback" id="moment-fallback-kdn" aria-hidden="true"><i class="fa-regular fa-image" aria-hidden="true"></i><span>Add KDN.png</span></span>
+          </button>
           <div class="moment-content"><h3>e-Content / KDN (Resident Engineer)</h3><p>Day-to-day IT operations and incident support in a high-accountability environment.</p></div>
         </article>
       </div>
@@ -134,37 +145,53 @@
 
     <section class="section container" id="projects">
       <div class="section-heading projects-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> SELECTED WORK</p><h2>Featured <span class="text-gradient">projects.</span></h2></div><p class="section-intro">Ideas turned into digital solutions.</p></div>
-      <div class="project-toolbar"><p><span class="status-dot"></span> DEGREE &amp; DIPLOMA PROJECTS</p><div class="filter-group" role="group" aria-label="Filter projects"><button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All <span>08</span></button><button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web &amp; Mobile <span>05</span></button><button class="filter-button" type="button" data-filter="networking" aria-pressed="false">Networking <span>02</span></button><button class="filter-button" type="button" data-filter="games" aria-pressed="false">Games <span>02</span></button></div></div>
+      <div class="project-toolbar"><p><span class="status-dot"></span> DEGREE &amp; DIPLOMA PROJECTS</p><div class="filter-group" role="group" aria-label="Filter projects"><button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All <span>06</span></button><button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web &amp; Mobile <span>03</span></button><button class="filter-button" type="button" data-filter="networking" aria-pressed="false">Networking <span>02</span></button><button class="filter-button" type="button" data-filter="games" aria-pressed="false">Games <span>02</span></button></div></div>
       <div class="projects-grid">
         <article class="project-card project-card-security reveal" data-category="games networking">
+          <button class="project-image-slot lightbox-trigger" type="button" data-image="assets/img/featured-projects/Security Game.png" data-caption="Security Game" aria-label="Preview Security Game project image">
+            <img src="assets/img/featured-projects/Security Game.png" alt="Security Game project" data-fallback="project-fallback-security">
+            <span class="image-fallback" id="project-fallback-security" aria-hidden="true"><i class="fa-regular fa-image" aria-hidden="true"></i><span>Add Security Game.png</span></span>
+          </button>
           <div class="project-meta"><span class="project-category">Games · Networking</span><span class="project-phase">Degree Project</span></div>
           <div class="project-content"><h3>Security Game</h3><p>An interactive game focused on cybersecurity and network security.</p><div class="tag-row"><span>Cybersecurity</span><span>Network security</span><span>Interactive game</span></div></div>
         </article>
         <article class="project-card reveal" data-category="web">
+          <button class="project-image-slot lightbox-trigger" type="button" data-image="assets/img/featured-projects/Restaurant.png" data-caption="Restaurant Ordering System" aria-label="Preview Restaurant Ordering System project image">
+            <img src="assets/img/featured-projects/Restaurant.png" alt="Restaurant Ordering System project" data-fallback="project-fallback-restaurant">
+            <span class="image-fallback" id="project-fallback-restaurant" aria-hidden="true"><i class="fa-regular fa-image" aria-hidden="true"></i><span>Add Restaurant.png</span></span>
+          </button>
           <div class="project-meta"><span class="project-category">Web &amp; Mobile</span><span class="project-phase">Degree Project</span></div>
           <div class="project-content"><h3>Restaurant Ordering System</h3><p>A food ordering system using token-based links for tables.</p><div class="tag-row"><span>Python</span><span>Waitress</span><span>MySQL</span><span>Token-based links</span></div></div>
         </article>
         <article class="project-card reveal" data-category="games">
+          <button class="project-image-slot lightbox-trigger" type="button" data-image="assets/img/featured-projects/Game.png" data-caption="Game Mengenal Jawi" aria-label="Preview Game Mengenal Jawi project image">
+            <img src="assets/img/featured-projects/Game.png" alt="Game Mengenal Jawi project" data-fallback="project-fallback-jawi">
+            <span class="image-fallback" id="project-fallback-jawi" aria-hidden="true"><i class="fa-regular fa-image" aria-hidden="true"></i><span>Add Game.png</span></span>
+          </button>
           <div class="project-meta"><span class="project-category">Games</span><span class="project-phase">Diploma Project</span></div>
           <div class="project-content"><h3>Game Mengenal Jawi</h3><p>An educational game for recognizing Jawi letters and spelling.</p><div class="tag-row"><span>Jawi letters</span><span>Spelling</span><span>Learning game</span></div></div>
         </article>
         <article class="project-card reveal" data-category="web">
-          <div class="project-meta"><span class="project-category">Web &amp; Mobile</span><span class="project-phase">2024</span></div>
-          <div class="project-content"><h3>Online Food Delivery System</h3><p>A food ordering system with customer flows and order data management.</p><div class="tag-row"><span>HTML</span><span>CSS</span><span>Java</span><span>JavaScript</span><span>Database</span></div></div>
-        </article>
-        <article class="project-card reveal" data-category="web">
+          <button class="project-image-slot lightbox-trigger" type="button" data-image="assets/img/featured-projects/Human.png" data-caption="Human Resource Management" aria-label="Preview Human Resource Management project image">
+            <img src="assets/img/featured-projects/Human.png" alt="Human Resource Management project" data-fallback="project-fallback-hr">
+            <span class="image-fallback" id="project-fallback-hr" aria-hidden="true"><i class="fa-regular fa-image" aria-hidden="true"></i><span>Add Human.png</span></span>
+          </button>
           <div class="project-meta"><span class="project-category">Web &amp; Mobile</span><span class="project-phase">2024</span></div>
           <div class="project-content"><h3>Human Resource Management</h3><p>A human resource management app with CRUD operations and role-based access control.</p><div class="tag-row"><span>PHP</span><span>MySQL</span><span>CRUD</span><span>RBAC</span></div></div>
         </article>
         <article class="project-card reveal" data-category="web">
+          <button class="project-image-slot lightbox-trigger" type="button" data-image="assets/img/featured-projects/Invoice.png" data-caption="Invoice Management System" aria-label="Preview Invoice Management System project image">
+            <img src="assets/img/featured-projects/Invoice.png" alt="Invoice Management System project" data-fallback="project-fallback-invoice">
+            <span class="image-fallback" id="project-fallback-invoice" aria-hidden="true"><i class="fa-regular fa-image" aria-hidden="true"></i><span>Add Invoice.png</span></span>
+          </button>
           <div class="project-meta"><span class="project-category">Web &amp; Mobile</span><span class="project-phase">2025</span></div>
           <div class="project-content"><h3>Invoice Management System</h3><p>An invoice management system with secure coding practices and report generation.</p><div class="tag-row"><span>PHP</span><span>MySQL</span><span>Secure Coding</span><span>Reports</span></div></div>
         </article>
-        <article class="project-card reveal" data-category="web">
-          <div class="project-meta"><span class="project-category">Web &amp; Mobile</span><span class="project-phase">2025</span></div>
-          <div class="project-content"><h3>Mobile Application Development</h3><p>An Android application built with Flutter, SQLite storage, and Firebase integration.</p><div class="tag-row"><span>Flutter</span><span>Android Studio</span><span>SQLite</span><span>Firebase</span></div></div>
-        </article>
         <article class="project-card reveal" data-category="networking">
+          <button class="project-image-slot lightbox-trigger" type="button" data-image="assets/img/featured-projects/Data.png" data-caption="Data Communication &amp; Networking" aria-label="Preview Data Communication and Networking project image">
+            <img src="assets/img/featured-projects/Data.png" alt="Data Communication and Networking project" data-fallback="project-fallback-networking">
+            <span class="image-fallback" id="project-fallback-networking" aria-hidden="true"><i class="fa-regular fa-image" aria-hidden="true"></i><span>Add Data.png</span></span>
+          </button>
           <div class="project-meta"><span class="project-category">Networking</span><span class="project-phase">2025</span></div>
           <div class="project-content"><h3>Data Communication &amp; Networking</h3><p>Network design and simulation, IP configuration, and subnetting exercises.</p><div class="tag-row"><span>Cisco Packet Tracer</span><span>IP Addressing</span><span>Subnetting</span></div></div>
         </article>
@@ -198,7 +225,7 @@
     <section class="section container contact-section" id="contact">
       <div class="contact-banner glass-card"><div class="contact-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="contact-copy"><p class="eyebrow"><span class="eyebrow-line"></span> LET'S COLLABORATE</p><h2>Let's build something<br><span class="text-gradient">meaningful.</span></h2><p class="contact-intro">Have a project, internship opportunity, or just want to say hello? I'm happy to chat.</p>
-          <div class="contact-details"><a href="mailto:tokcunia@gmail.com"><i class="fa-regular fa-envelope"></i> tokcunia@gmail.com</a><span><i class="fa-solid fa-phone"></i> Phone: manual entry required</span><span><i class="fa-solid fa-location-dot"></i> W.P. Putrajaya</span></div>
+          <div class="contact-details"><a href="mailto:tokcunia@gmail.com"><i class="fa-regular fa-envelope"></i> tokcunia@gmail.com</a><span><i class="fa-solid fa-phone"></i> Phone:011-55879891</span><span><i class="fa-solid fa-location-dot"></i> W.P. Putrajaya</span></div>
 
         </div>
         <form class="contact-form" id="contact-form"><span class="card-index">SEND A MESSAGE</span><label for="contact-name">Name</label><input type="text" name="name" id="contact-name" placeholder="Your name" autocomplete="name" required><label for="contact-email">Email</label><input type="email" name="email" id="contact-email" placeholder="you@email.com" autocomplete="email" required><label for="contact-message">Message</label><textarea name="message" id="contact-message" rows="3" placeholder="Tell me a little about what you'd like to discuss..." required></textarea><button class="button button-primary magnetic" type="submit">Send Message <i class="fa-solid fa-paper-plane"></i></button><p class="form-note" id="form-note" aria-live="polite">Your email app will open to send your message.</p></form>
